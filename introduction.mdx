@@ -1,0 +1,128 @@
+---
+title: Introduction to osq
+description: Welcome to osq, your default documentation space designed for organizing and managing all your project documentation with ease.
+---
+
+## Overview
+
+osq provides a centralized hub for your project documentation. You create, organize, and collaborate on docs effortlessly. Tailor it to your team's workflow with custom branding and intuitive navigation.
+
+<Callout kind="info">
+osq integrates seamlessly with your existing tools, ensuring you maintain documentation without disrupting your process.
+</Callout>
+
+## Key Features
+
+Discover the core capabilities that make osq indispensable for documentation management.
+
+<Columns cols={3}>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes with full Git integration. Every edit creates a commit you review and approve.
+  </Card>
+  <Card title="Collaborative Editing" icon="users" href="#collaboration">
+    Invite team members to edit in real-time. Resolve conflicts with merge previews.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="#search">
+    Full-text search across all docs. Sidebar navigation adapts to your content structure.
+  </Card>
+</Columns>
+
+## Benefits for Project Teams
+
+osq streamlines documentation for developers, product managers, and support teams. You reduce onboarding time by 50% with searchable, up-to-date guides. Teams collaborate without email chains or scattered files.
+
+Centralized docs mean consistent knowledge sharing. Customize permissions to control access—viewers, editors, or admins.
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://osq.example.com/register` with your email.
+  </Step>
+  <Step title="Set Up Workspace" icon="settings">
+    Name your space and invite collaborators.
+  </Step>
+  <Step title="Add First Doc">
+````markdown
+# My Project Guide
+
+Welcome to your first document.
+````
+
+    Paste content into the editor.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Click Publish to make it live.
+  </Step>
+</Steps>
+
+## Quick Navigation
+
+Jump to essential sections.
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="rocket" href="/quickstart">
+    Install and configure osq in under 5 minutes.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your docs with API keys and OAuth.
+  </Card>
+  <Card title="Customization" icon="palette" href="#customization">
+    Brand your space with colors like `#3B82F6`.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    Stay updated with latest releases.
+  </Card>
+</Columns>
+
+## Brand and Customization Options
+
+Personalize osq to match your brand.
+
+<Tabs>
+  <Tab title="Theme Colors" icon="palette">
+    Set primary color to `#3B82F6` in settings.
+
+````javascript
+// Example theme config
+const theme = {
+  primary: '#3B82F6',
+  secondary: '#1E40AF'
+};
+````
+
+  </Tab>
+  <Tab title="Logo Upload" icon="image">
+    Upload your logo via dashboard. Supports PNG, SVG up to 500KB.
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Customization" default-open="false">
+Use custom CSS for deeper tweaks.
+
+<CodeGroup tabs="CSS,SCSS">
+````css
+:root {
+  --primary-color: #3B82F6;
+}
+.header {
+  background: var(--primary-color);
+}
+````
+````scss
+:root {
+  --primary-color: #3B82F6;
+}
+
+.header {
+  background: var(--primary-color);
+}
+````
+</CodeGroup>
+</Expandable>
+
+<Callout kind="tip">
+Explore [Quickstart](/quickstart) next to build your first doc space.
+</Callout>

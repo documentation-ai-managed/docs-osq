@@ -1,0 +1,131 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, new features, and improvements in osq.
+---
+
+## Recent Releases
+
+Stay current with osq's evolution. Review the latest updates below, including new features, bug fixes, and breaking changes. Each release includes detailed notes to help you upgrade smoothly.
+
+<Callout kind="info">
+  Check the [GitHub releases page](https://github.com/osq/releases) for full changelogs, binaries, and source code.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+## New Features
+
+- Added real-time collaboration for documentation teams
+- Introduced custom themes with brand color support (e.g., `#3B82F6`)
+- New API endpoints for automated documentation syncing
+
+## Improvements
+
+- Enhanced search performance by `>50%`
+- Better mobile responsiveness in the editor
+
+## Bug Fixes
+
+- Fixed rendering issues with nested lists
+- Resolved authentication token refresh errors
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+## New Features
+
+- Integrated version history with diff viewer
+- Added export to PDF and Markdown formats
+
+## Bug Fixes
+
+- Patched cross-site scripting vulnerability in user inputs
+- Fixed dashboard loading delays under high load
+
+## Deprecations
+
+- Legacy `{legacyConfig}` option removed; migrate to `config.v2`
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+## New Features
+
+- Core documentation workspace with MDX support
+- User authentication via OAuth and API keys
+- Initial dashboard for project management
+
+## Breaking Changes
+
+- Switched to new config schema; see upgrade guide below
+</Update>
+
+## Upgrading osq
+
+Follow these steps to upgrade to the latest version. Always back up your data first.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+    Export your projects:
+
+````bash
+osq export --all --output ./backup-$(date +%Y%m%d)
+````
+  </Step>
+  <Step title="Update Package" icon="download">
+    Choose your package manager:
+
+<CodeGroup tabs="npm,yarn,pnpm">
+````bash
+npm install osq@latest
+````
+
+````bash
+yarn add osq@latest
+````
+
+````bash
+pnpm add osq@latest
+````
+</CodeGroup>
+  </Step>
+  <Step title="Run Migration" icon="settings">
+    Migrate configs if needed:
+
+````bash
+osq migrate --from v1.0 --to v1.2
+````
+
+    Review changes in `config.migrated.json`.
+  </Step>
+  <Step title="Restart Service" icon="refresh-cw">
+    Restart osq:
+
+````bash
+osq restart
+````
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+  **Breaking Change in v1.2.0:** API base URL changed to `https://api.example.com/v2/osq`. Update your integrations.
+</Callout>
+
+## Quick Links
+
+<Columns cols={3}>
+  <Card title="v1.2.0 Release Notes" icon="file-text" href="#2024-10-15">
+    Full details on collaboration features.
+  </Card>
+  <Card title="Migration Guide" icon="book-open" href="#upgrading-osq">
+    Step-by-step upgrade instructions.
+  </Card>
+  <Card title="API Changes" icon="code" href="https://docs.example.com/api">
+    Review updated endpoints.
+  </Card>
+</Columns>
+
+<Expandable title="Common Upgrade Issues" default-open="false">
+| Issue | Solution |
+|-------|----------|
+| Config validation fails | Run `osq validate-config config.json` |
+| Auth errors | Clear `~/.osq/tokens` and re-authenticate |
+| Slow startup | Increase memory: `OSQ_MEMORY=4GB osq start` |
+</Expandable>

@@ -1,0 +1,137 @@
+---
+title: Core Features
+description: Dive into osq's essential tools for efficient documentation management, from organization to collaboration.
+---
+
+## Overview
+
+osq provides powerful tools to manage your project documentation effectively. You organize content into structured hierarchies, collaborate in real-time, track changes with version history, search efficiently, and apply templates for consistency. These features streamline your workflow from initial draft to polished docs.
+
+<Columns cols={3}>
+  <Card title="Structuring" icon="layers" href="#document-structuring">
+    Build intuitive hierarchies for easy navigation.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#real-time-collaboration">
+    Edit together seamlessly with live updates.
+  </Card>
+  <Card title="Versioning" icon="git-branch" href="#version-history">
+    Track and revert changes effortlessly.
+  </Card>
+</Columns>
+
+## Document Structuring and Hierarchies
+
+Create nested folders and pages to mirror your project's architecture. You define parent-child relationships, enabling breadcrumb navigation and sidebar menus.
+
+<Steps>
+  <Step title="Create Folder" icon="folder">
+    Navigate to your workspace and click `New Folder`. Name it `API Reference`.
+  </Step>
+  <Step title="Add Pages" icon="file-text">
+    Inside the folder, add child pages like `Endpoints` and `Authentication`.
+  </Step>
+  <Step title="Reorder" icon="move">
+    Drag pages to adjust hierarchy. osq auto-generates URLs like `/api/endpoints`.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Workspace] --> B[Docs]
+    B --> C[API Reference]
+    C --> D[Endpoints]
+    C --> E[Authentication]
+    B --> F[Guides]
+    F --> G[Quickstart]
+```
+
+## Real-time Collaboration Editing
+
+Invite team members to edit docs simultaneously. Changes appear instantly, with cursors showing who edits what.
+
+<Tabs>
+  <Tab title="Invite Users" icon="user-plus">
+    Share a doc link or add emails via the `Share` button. Set permissions: view, edit, or admin.
+  </Tab>
+  <Tab title="Live Edits" icon="edit-3">
+    See avatars and cursors in real-time. Use `@mentions` for comments: `@john Review this section`.
+  </Tab>
+  <Tab title="Conflict Resolution" icon="alert-triangle">
+    osq merges concurrent edits automatically, highlighting conflicts for manual resolution.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Enable notifications in settings for instant alerts on mentions or changes.
+</Callout>
+
+## Version History and Revisions
+
+Every edit creates a snapshot. You compare versions, restore previous states, or view blame info.
+
+<CodeGroup tabs="Compare,Restore">
+  ```json
+  {
+    "changes": [
+      {"line": 5, "old": "GET /users", "new": "GET /v2/users"},
+      {"line": 12, "old": "Deprecated", "new": "Updated"}
+    ],
+    "author": "alice@example.com",
+    "timestamp": "2024-10-15T10:30:00Z"
+  }
+  ```
+  ```bash
+  # Restore to version ID via CLI
+  osq docs restore --id=abc123 --version=5
+  ```
+</CodeGroup>
+
+## Search and Filtering Capabilities
+
+Search across all docs with full-text indexing. Filter by tags, authors, or dates.
+
+| Filter Type | Example | Use Case |
+|-------------|---------|----------|
+| Keyword | `API authentication` | Find related pages |
+| Tag | `#internal` | Team-only content |
+| Author | `from:alice` | User's contributions |
+| Date | `since:2024-10-01` | Recent updates |
+
+<Expandable title="Advanced Search Syntax" default-open="false">
+  Combine filters: `API #public from:alice since:2024-10-01`. Results update live as you type.
+</Expandable>
+
+## Templates and Formatting Options
+
+Standardize docs with reusable templates. Embed components like tables or code blocks.
+
+<CodeGroup tabs="YAML Template,Markdown Usage">
+  ```yaml
+  # doc-template.yaml
+  title: New Guide
+  sections:
+    - Overview
+    - Steps
+    - Examples
+  tags: ["guide"]
+  ```
+  ```markdown
+  #!/template/guide
+
+  ## Overview
+  Write your intro here.
+
+  <Steps>
+    <Step title="Step 1">Details.</Step>
+  </Steps>
+  ```
+</CodeGroup>
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="rocket" href="/quickstart">
+    Set up osq in minutes.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your workspace.
+  </Card>
+</Columns>

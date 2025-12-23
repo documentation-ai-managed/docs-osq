@@ -1,0 +1,150 @@
+---
+title: Integrations
+description: Extend osq's functionality by connecting with third-party services and automating workflows via webhooks.
+---
+
+## Overview
+
+Connect osq to your favorite tools to automate workflows, sync data, and receive real-time notifications. osq supports Git repository integration for version control, popular third-party apps like Slack and Discord, customizable webhooks, full API access, and flexible data import/export options. Start by navigating to the Integrations tab in your osq dashboard at `https://dashboard.example.com/integrations`.
+
+<Columns cols={3}>
+  <Card title="Git Repos" icon="git-branch" href="#git-repositories">
+    Sync code changes automatically.
+  </Card>
+  <Card title="App Integrations" icon="plug" href="#third-party">
+    Connect Slack, Discord, and more.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Receive events in real-time.
+  </Card>
+</Columns>
+
+## Git Repository Integration
+
+Link your GitHub, GitLab, or Bitbucket repositories to osq for automatic deployment previews and change tracking.
+
+<Steps>
+  <Step title="Authorize Provider" icon="key">
+    In osq dashboard, select Git provider and click Authorize.
+
+    Grant read access to selected repositories.
+  </Step>
+  <Step title="Select Repository" icon="git-branch">
+    Choose repo from list or search by name.
+  </Step>
+  <Step title="Configure Branch" icon="git-commit">
+    Set default branch (e.g., `main`) and webhook secret.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use a dedicated webhook secret like `osq-repo-secret-123` to verify incoming payloads.
+</Callout>
+
+## Third-Party App Integrations
+
+osq integrates seamlessly with communication tools. Use the dashboard or API to set up.
+
+<Tabs>
+  <Tab title="Slack" icon="message-circle">
+    Post deployment notifications to a channel.
+
+    <CodeGroup tabs="JavaScript,Python">
+    ````javascript
+    const osq = require('osq-sdk');
+    await osq.integrations.slack.connect({
+      channel: '#deployments',
+      token: 'YOUR_SLACK_TOKEN'
+    });
+    ````
+    ````python
+    from osq import Client
+    client = Client(api_key='YOUR_API_KEY')
+    client.integrations.slack.connect(channel='#deployments', token='YOUR_SLACK_TOKEN')
+    ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Discord" icon="discourse">
+    Send rich embeds for status updates.
+
+    Visit `https://dashboard.example.com/integrations/discord` and paste your webhook URL.
+  </Tab>
+</Tabs>
+
+## Webhook Setup
+
+Configure webhooks to receive osq events like deployments or errors at your endpoint.
+
+```mermaid
+sequenceDiagram
+    osq->>+YourServer: POST /webhook
+    YourServer-->>-osq: 200 OK
+```
+
+Set your endpoint URL in dashboard or via API.
+
+<Request tabs="JavaScript,cURL">
+````javascript
+const webhookUrl = 'https://your-webhook-url.com/osq-events';
+await fetch(`${osqBase}/webhooks`, {
+  method: 'POST',
+  headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+  body: JSON.stringify({ url: webhookUrl, events: ['deployment', 'error'] })
+});
+````
+````bash
+curl -X POST https://api.example.com/webhooks \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{"url": "https://your-webhook-url.com/osq-events", "events": ["deployment", "error"]}'
+````
+</Request>
+
+<Response tabs="200">
+````json
+{
+  "id": "wh_123abc",
+  "url": "https://your-webhook-url.com/osq-events",
+  "events": ["deployment", "error"],
+  "secret": "whsec_osq123"
+}
+````
+</Response>
+
+## API Access for Custom Tools
+
+Build custom integrations using osq's REST API.
+
+<ParamField path="repo" param-type="string" required="true">
+  Git repository name (e.g., `my-org/my-repo`).
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token: `Bearer YOUR_API_KEY`.
+</ParamField>
+
+<ParamField query="event" param-type="string">
+  Filter by event type (e.g., `deployment`).
+</ParamField>
+
+## Data Import/Export Workflows
+
+Import data from CSV or export logs via API.
+
+<Expandable title="Export Example" default-open="true">
+  Use this curl command to export recent logs:
+
+````bash
+curl "https://api.example.com/export/logs?format=json&limit=100" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -o osq-logs.json
+````
+</Expandable>
+
+<Columns cols={2}>
+  <Card title="Next: Authentication" icon="shield" href="/authentication">
+    Secure your integrations.
+  </Card>
+  <Card title="API Reference" icon="code" href="/quickstart">
+    Full endpoint details.
+  </Card>
+</Columns>

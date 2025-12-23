@@ -1,0 +1,153 @@
+---
+title: Quickstart Guide
+description: Get started with osq by setting up your account and creating your first documentation space in just a few minutes.
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+
+<Callout kind="info">
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Optional: GitHub or Google account for social login
+</Callout>
+
+<Callout kind="tip">
+Review our [system requirements](https://docs.osq.dev/system-requirements) if you plan to self-host.
+</Callout>
+
+## Create Your Account
+
+Sign up for osq in under a minute. Choose your preferred method.
+
+<Tabs>
+  <Tab title="Email" icon="mail">
+    Visit [https://app.osq.dev](https://app.osq.dev) and click **Sign Up**.
+
+    1. Enter your email and create a password.
+    2. Verify your email via the confirmation link.
+    3. Log in to access your dashboard.
+  </Tab>
+  <Tab title="GitHub" icon="github">
+    Click **Sign up with GitHub** on the login page.
+
+    osq redirects you to GitHub for OAuth authorization. Grant permissions and return to your new osq workspace.
+  </Tab>
+  <Tab title="Google" icon="apple">
+    Select **Sign up with Google** and follow the prompts.
+
+    Your Google account creates an osq profile automatically.
+  </Tab>
+</Tabs>
+
+## Set Up Your Initial Workspace
+
+After login, osq creates a default workspace. Customize it immediately.
+
+<Steps>
+  <Step title="Update Profile" icon="user">
+    Click your avatar in the top-right corner.
+
+    Edit your name, avatar, and preferences. Save changes to personalize your experience.
+  </Step>
+  <Step title="Configure Settings" icon="settings">
+    Navigate to **Workspace Settings** from the sidebar.
+
+    Set your timezone, language, and default theme (light/dark).
+  </Step>
+  <Step title="Invite Team Members" icon="users">
+    Go to **Members** tab.
+
+    Add emails or share an invite link. Collaborators join instantly.
+  </Step>
+</Steps>
+
+## Create Your First Project Space
+
+Project spaces organize your documentation. Create one now.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    From the dashboard, click **New Space**.
+  </Step>
+  <Step title="Name and Configure" icon="edit-3">
+    Enter a name like `My Project Docs`.
+
+    Choose visibility: public, private, or workspace-only. Add a description.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Click **Create**. Your space appears in the sidebar.
+  </Step>
+</Steps>
+
+## Add and Organize Documents
+
+Populate your space with content.
+
+```bash
+# Example: osq CLI for advanced users (install via npm)
+npm install -g @osq/cli
+osq init my-project
+cd my-project
+osq add docs/introduction.mdx
+osq push
+```
+
+<CodeGroup tabs="MDX,Markdown">
+  ```mdx
+  ---
+  title: Introduction
+  ---
+
+  ## Welcome
+
+  This is your first document.
+  ```
+  ```markdown
+  # Introduction
+
+  ## Welcome
+
+  This is your first document.
+  ```
+</CodeGroup>
+
+Use drag-and-drop in the sidebar to organize pages into folders. Nest documents for hierarchical navigation.
+
+## Basic Interface Tour
+
+Explore key areas:
+
+<Columns cols={3}>
+  <Card title="Sidebar" icon="menu" href="#sidebar">
+    Navigation to spaces, docs, and settings.
+  </Card>
+  <Card title="Editor" icon="edit-3" href="#editor">
+    Real-time MDX editor with live preview.
+  </Card>
+  <Card title="Preview" icon="eye" href="#preview">
+    Rendered view with components and search.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Organization Tips" default-open="false">
+  - Use frontmatter for metadata: `tags: ["guide", "quickstart"]`
+  - Link pages: `[Quickstart](/quickstart)`
+  - Embed images: `![Alt text](image.png)`
+</Expandable>
+
+## Next Steps
+
+<Callout kind="success">
+Congratulations! You've set up osq. Dive deeper with these resources.
+</Callout>
+
+<Columns cols={2}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your spaces with API keys and webhooks.
+  </Card>
+  <Card title="Advanced Features" icon="sparkles" href="/guides">
+    Collaboration, versioning, and custom domains.
+  </Card>
+</Columns>
